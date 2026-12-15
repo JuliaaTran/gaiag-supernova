@@ -1,0 +1,24 @@
+name: GaigaG CI
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+
+  push:
+    branches:
+      - dev
+      - main
+
+jobs:
+  ci-check:
+    name: CI Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: PoC framework validation
+        run: echo "GaiaG CI triggered successfully"
