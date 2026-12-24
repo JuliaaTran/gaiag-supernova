@@ -1,0 +1,368 @@
+{
+  "contract": "0.3",
+  "classes": {
+    "class-a": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+    "class-b": "1164c167-ed79-5bf3-9ad7-098c0d2717cf"
+  },
+  "groups": {
+    "group-01": {
+      "group_id": "9021e94c-ac94-50e9-8def-95645246e64d",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "wallet_id": "d964226b-0ef5-53e6-a2a3-ec089c2068d2"
+    },
+    "group-02": {
+      "group_id": "91b0e03c-b8ef-5327-9093-662de93d936e",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "wallet_id": "0c390b05-4501-54d3-96f0-ad69fce1df5c"
+    },
+    "group-03": {
+      "group_id": "878cc25f-0a5f-58c1-b480-1f174c540d31",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "wallet_id": "a01f8502-c0f8-55df-9235-15e6c7013502"
+    },
+    "group-04": {
+      "group_id": "0ee03853-bc3d-5488-9439-28a187f94f44",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "wallet_id": "3400ae6e-682c-5a35-8cd5-2bed0dcd67de"
+    },
+    "group-05": {
+      "group_id": "3a0fe105-0338-51d3-928d-7cd1fa9c6a9e",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "wallet_id": "c46442b5-f5f8-55f5-9515-3869a2dd1af6"
+    },
+    "group-06": {
+      "group_id": "a7f6a7c8-f342-5b09-922a-e93d80d1ee9b",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "wallet_id": "a611418e-96dc-5cd5-8c3a-4e17f4c07db6"
+    },
+    "group-b01": {
+      "group_id": "2d6e1855-fffa-56c7-bc0d-fb5f0b44e0c2",
+      "class_id": "1164c167-ed79-5bf3-9ad7-098c0d2717cf",
+      "wallet_id": "0ba7b122-51f4-54fd-a6af-9c84b186106d"
+    }
+  },
+  "users": {
+    "teacher-a": {
+      "user_id": "29fc925d-3010-58a0-98a7-00acd1bee686",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "TEACHER",
+      "group_id": null,
+      "wallet_id": null,
+      "can_spend": false
+    },
+    "student-01": {
+      "user_id": "101cac30-6d3a-53dc-810f-6a69d8299f14",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "9021e94c-ac94-50e9-8def-95645246e64d",
+      "wallet_id": "31390202-a81e-5e31-be3d-ed4bf16d5839",
+      "can_spend": true
+    },
+    "student-02": {
+      "user_id": "256ec5ac-40e9-5f1d-9918-2daa05ac4566",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "9021e94c-ac94-50e9-8def-95645246e64d",
+      "wallet_id": "16e80125-e460-58b4-8f46-34d482b0d8ee",
+      "can_spend": false
+    },
+    "student-03": {
+      "user_id": "64098caa-1816-5145-a776-ab312629d26c",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "9021e94c-ac94-50e9-8def-95645246e64d",
+      "wallet_id": "8db1624d-72fb-5aa6-a96f-80cc892036c6",
+      "can_spend": false
+    },
+    "student-04": {
+      "user_id": "6991f524-adee-527b-97c5-87f237a518b8",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "9021e94c-ac94-50e9-8def-95645246e64d",
+      "wallet_id": "8c1f0dd1-d941-51cd-9414-43090653805f",
+      "can_spend": false
+    },
+    "student-05": {
+      "user_id": "6c81c17d-cb6c-599a-933b-7072af75c43a",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "9021e94c-ac94-50e9-8def-95645246e64d",
+      "wallet_id": "1c092ece-7a48-5d27-adcb-68fbb960dbc5",
+      "can_spend": false
+    },
+    "student-06": {
+      "user_id": "adaeed1f-7310-58bb-8103-80f1d2739222",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "91b0e03c-b8ef-5327-9093-662de93d936e",
+      "wallet_id": "7e82ad96-3831-5562-a30e-69765db23073",
+      "can_spend": true
+    },
+    "student-07": {
+      "user_id": "9fb773fe-54dc-58be-827b-4129ee1cb75c",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "91b0e03c-b8ef-5327-9093-662de93d936e",
+      "wallet_id": "6ddf2e54-ba6b-5059-9e0f-ad75ff56932d",
+      "can_spend": false
+    },
+    "student-08": {
+      "user_id": "15692618-5f76-55bc-93ce-283fb6906abd",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "91b0e03c-b8ef-5327-9093-662de93d936e",
+      "wallet_id": "ecc9e6f0-7582-5717-ae8b-452627961c74",
+      "can_spend": false
+    },
+    "student-09": {
+      "user_id": "a9e9626f-e61a-5079-842f-e2dd517b1812",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "91b0e03c-b8ef-5327-9093-662de93d936e",
+      "wallet_id": "6877ac39-7cfb-5f4d-9ccb-3bc409ea9ef3",
+      "can_spend": false
+    },
+    "student-10": {
+      "user_id": "ac734c4b-0007-59e3-bca1-17333413eac5",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "91b0e03c-b8ef-5327-9093-662de93d936e",
+      "wallet_id": "d59bb2b4-6001-5ffc-9df0-8aa46c1e2568",
+      "can_spend": false
+    },
+    "student-11": {
+      "user_id": "6233ee28-21c8-5d18-9d1c-6b24d7fe6290",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "878cc25f-0a5f-58c1-b480-1f174c540d31",
+      "wallet_id": "b58640a1-c04b-593a-acd9-e332317f81db",
+      "can_spend": true
+    },
+    "student-12": {
+      "user_id": "de5d19b7-faff-58d0-b6bf-a4ea189f5524",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "878cc25f-0a5f-58c1-b480-1f174c540d31",
+      "wallet_id": "346e66ad-e38d-5bf1-ba28-a163df4f3ca1",
+      "can_spend": false
+    },
+    "student-13": {
+      "user_id": "b0638dcf-1929-5ad1-844a-0b9a12b22d94",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "878cc25f-0a5f-58c1-b480-1f174c540d31",
+      "wallet_id": "52305845-a61d-5633-830c-124d941d31c1",
+      "can_spend": false
+    },
+    "student-14": {
+      "user_id": "e11340ed-eda7-5b32-a9a2-34f9ec566577",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "878cc25f-0a5f-58c1-b480-1f174c540d31",
+      "wallet_id": "55546a18-c1cc-58df-a567-d8a75d8da6ac",
+      "can_spend": false
+    },
+    "student-15": {
+      "user_id": "c2fe9b0b-c862-5d88-99da-94ba3f8e3566",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "878cc25f-0a5f-58c1-b480-1f174c540d31",
+      "wallet_id": "f641563f-3c1d-54a1-a7ee-e7d8cb3904ea",
+      "can_spend": false
+    },
+    "student-16": {
+      "user_id": "efb55359-efdc-5f77-ac3b-ec4e2dc27450",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "0ee03853-bc3d-5488-9439-28a187f94f44",
+      "wallet_id": "84327f05-9d7e-5c26-81af-ffc43c923e57",
+      "can_spend": true
+    },
+    "student-17": {
+      "user_id": "644e953d-6951-5d99-9d58-e9aa08c1f504",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "0ee03853-bc3d-5488-9439-28a187f94f44",
+      "wallet_id": "cfb5a9d3-ad39-5e42-b7a8-035c72fc58f4",
+      "can_spend": false
+    },
+    "student-18": {
+      "user_id": "5221999b-6818-5a8d-a364-71b68b5d6b1b",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "0ee03853-bc3d-5488-9439-28a187f94f44",
+      "wallet_id": "a7c9f3f8-e3bc-5d3a-9d2a-6ae48913aec4",
+      "can_spend": false
+    },
+    "student-19": {
+      "user_id": "616bd00b-67ef-5f01-a0e0-99be33049c55",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "0ee03853-bc3d-5488-9439-28a187f94f44",
+      "wallet_id": "2d1ef960-d450-5011-95e0-c57f074967fe",
+      "can_spend": false
+    },
+    "student-20": {
+      "user_id": "e099d70c-a83d-5f1c-b866-6171156cd914",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "0ee03853-bc3d-5488-9439-28a187f94f44",
+      "wallet_id": "4c60c274-99fd-5119-b47a-3bd13b62d092",
+      "can_spend": false
+    },
+    "student-21": {
+      "user_id": "0ce9ed99-ee7c-55ae-afd2-a3bed231794d",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "3a0fe105-0338-51d3-928d-7cd1fa9c6a9e",
+      "wallet_id": "fdb6404d-fa9f-577b-91d2-e93f082f7d2b",
+      "can_spend": true
+    },
+    "student-22": {
+      "user_id": "2b700c11-daaa-55b6-99b1-b50c04c5ab51",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "3a0fe105-0338-51d3-928d-7cd1fa9c6a9e",
+      "wallet_id": "3079fb36-87d8-5dc3-a153-b2bcdeb374bf",
+      "can_spend": false
+    },
+    "student-23": {
+      "user_id": "fcdb2400-eaa4-59c7-afce-a22c9feae744",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "3a0fe105-0338-51d3-928d-7cd1fa9c6a9e",
+      "wallet_id": "a31eeefd-6d26-52e4-bc9d-52c6386cafd9",
+      "can_spend": false
+    },
+    "student-24": {
+      "user_id": "21a3726d-ff9d-57d0-baf8-5598da279616",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "3a0fe105-0338-51d3-928d-7cd1fa9c6a9e",
+      "wallet_id": "4fc24128-59f5-57ab-a064-aff23b228893",
+      "can_spend": false
+    },
+    "student-25": {
+      "user_id": "f25f9699-1934-583a-b300-b2cb795c88d4",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "3a0fe105-0338-51d3-928d-7cd1fa9c6a9e",
+      "wallet_id": "b652f523-5103-5b7b-a20b-edf9f6173d07",
+      "can_spend": false
+    },
+    "student-26": {
+      "user_id": "acb9a4b8-dbfd-5554-a716-f19b3a48d35e",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "a7f6a7c8-f342-5b09-922a-e93d80d1ee9b",
+      "wallet_id": "a5e440b1-2994-56b9-9752-9cdcf0d6a540",
+      "can_spend": true
+    },
+    "student-27": {
+      "user_id": "91b8e831-0671-59fe-8bb6-d7d76b822f0a",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "a7f6a7c8-f342-5b09-922a-e93d80d1ee9b",
+      "wallet_id": "cc1b42bb-61b5-5638-a11f-9456c1fffca3",
+      "can_spend": false
+    },
+    "student-28": {
+      "user_id": "ed587aeb-95e3-5339-90d7-9ebea741597e",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "a7f6a7c8-f342-5b09-922a-e93d80d1ee9b",
+      "wallet_id": "3a3227af-3ab8-54a9-b676-31974f92dcdc",
+      "can_spend": false
+    },
+    "student-29": {
+      "user_id": "3c105cb5-d6da-5538-ae24-ac80d3bbf8ca",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "a7f6a7c8-f342-5b09-922a-e93d80d1ee9b",
+      "wallet_id": "890a09c7-e943-5982-9a15-8a2b937e1369",
+      "can_spend": false
+    },
+    "student-30": {
+      "user_id": "4057cce0-1cd5-52d2-b6d5-49f5ee6b7863",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "role": "STUDENT",
+      "group_id": "a7f6a7c8-f342-5b09-922a-e93d80d1ee9b",
+      "wallet_id": "b3f38666-dded-5842-b970-f3b611294322",
+      "can_spend": false
+    },
+    "teacher-b": {
+      "user_id": "f2a48d0e-0360-5ae0-81b5-9d90d6763222",
+      "class_id": "1164c167-ed79-5bf3-9ad7-098c0d2717cf",
+      "role": "TEACHER",
+      "group_id": null,
+      "wallet_id": null,
+      "can_spend": false
+    },
+    "student-b01": {
+      "user_id": "652951bb-1ae3-5785-b0a4-a6790117a0a5",
+      "class_id": "1164c167-ed79-5bf3-9ad7-098c0d2717cf",
+      "role": "STUDENT",
+      "group_id": "2d6e1855-fffa-56c7-bc0d-fb5f0b44e0c2",
+      "wallet_id": "25e0fa47-5226-5f0f-a9a4-44459724b80a",
+      "can_spend": true
+    }
+  },
+  "tasks": {
+    "task-a-01": {
+      "task_instance_id": "a0088a09-f57a-50aa-a989-d9b1997afade",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "recipient_id": "101cac30-6d3a-53dc-810f-6a69d8299f14",
+      "reward_points": 10
+    },
+    "task-a-02": {
+      "task_instance_id": "a3f199a6-ba35-5b6a-926c-823d9b178e1a",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "recipient_id": "101cac30-6d3a-53dc-810f-6a69d8299f14",
+      "reward_points": 10
+    },
+    "task-b-01": {
+      "task_instance_id": "96b24248-9475-5e80-b96d-e7a302097ab5",
+      "class_id": "1164c167-ed79-5bf3-9ad7-098c0d2717cf",
+      "recipient_id": "652951bb-1ae3-5785-b0a4-a6790117a0a5",
+      "reward_points": 10
+    },
+    "task-a-race": {
+      "task_instance_id": "0ad5e9df-e788-5dc9-8a15-07b978f3e463",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "recipient_id": "6991f524-adee-527b-97c5-87f237a518b8",
+      "reward_points": 10
+    },
+    "task-a-job": {
+      "task_instance_id": "1b528701-a7fd-5578-8827-f0c5224e9f3d",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "recipient_id": "64098caa-1816-5145-a776-ab312629d26c",
+      "reward_points": 10
+    },
+    "task-a-fault": {
+      "task_instance_id": "4a920ed4-d396-579c-8f8b-29866047e6b3",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "recipient_id": "256ec5ac-40e9-5f1d-9918-2daa05ac4566",
+      "reward_points": 10
+    }
+  },
+  "items": {
+    "item-01": {
+      "item_id": "78515cee-68a6-5626-8439-5ff60cf4e152",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "scope": "group",
+      "price_points": 10
+    },
+    "item-02": {
+      "item_id": "da7bf1ae-cd52-5f40-b353-86e7e583f214",
+      "class_id": "4ae8f30d-37e0-568b-80c1-5e3dd913fb25",
+      "scope": "personal",
+      "price_points": 10
+    },
+    "item-b": {
+      "item_id": "7a34ab61-3689-5d1b-9a6e-27f817da32e4",
+      "class_id": "1164c167-ed79-5bf3-9ad7-098c0d2717cf",
+      "scope": "group",
+      "price_points": 10
+    }
+  }
+}
