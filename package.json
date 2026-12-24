@@ -1,0 +1,24 @@
+{
+  "name": "gaiag-supernova",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test test/b02-jwt.test.mjs",
+    "test:b02:local": "npm run build && node --env-file=.env test/b02-local.mjs",
+    "start": "node dist/server-vm.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.6",
+    "argon2": "^0.45.3",
+    "hono": "^4.13.16",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
