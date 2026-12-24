@@ -1,5 +1,29 @@
-node_modules/
-dist/
+# Environment / secrets
 .env
 .env.*
 !.env.example
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Certificates / private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database dumps / local backups
+*.sql
+*.dump
+*.bak
