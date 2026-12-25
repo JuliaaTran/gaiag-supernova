@@ -1,0 +1,17 @@
+# Local configuration, accounts and output
+.env
+.env.*
+private/
+results/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.dump
+.DS_Store
+
+# The repository ignores SQL dumps. Only allow these reviewed sources.
+!/schema.sql
+!/queries/01_membership.sql
+!/queries/02_task_scope.sql
+!/queries/03_wallet_snapshot.sql
