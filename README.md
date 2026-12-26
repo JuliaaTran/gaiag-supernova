@@ -168,6 +168,31 @@ same S3 object URL without query parameters and check `403`. Test expired and
 tampered signed URLs, the approved browser origin, and cleanup of an abandoned
 upload. Record statuses and timestamps, leaving URL signatures out of evidence.
 
+## B-07 · API ghi sự kiện fixture
+
+Trước lượt tải PoC, cấu hình `POC_FIXTURE_RUN_ID` bằng mã lần chạy và
+`POC_FIXTURE_CLASS_ID` bằng UUID của lớp tải riêng do Minh seed. Khởi động lại
+backend khi đổi cấu hình. Để trống một trong hai biến để tắt ghi fixture.
+
+Gọi `POST /poc/fixture/events` với `Content-Type: application/json`, Bearer JWT
+của học sinh thuộc lớp tải và `Idempotency-Key` dài 1–128 ký tự ASCII in được,
+không chứa khoảng trắng. Body chỉ gồm `class_id` (UUID) và
+`event_type: "load_probe"`. Backend lấy `run_id` từ cấu hình đã nạp.
+
+- Request hợp lệ và retry cùng actor, key và ý định đều trả `201` cùng
+  `data.event_id`. Dùng key mới cho mỗi ý định và cho mỗi run. Nếu DB vẫn còn
+  key của cùng actor từ run khác, API trả `409 IDEMPOTENCY_KEY_REUSED`.
+- Thiếu JWT hợp lệ trả `401`. Tắt chế độ tải, sai lớp hoặc actor không phải
+  học sinh của lớp tải trả `403`. Request sai định dạng trả `400`.
+- Sự kiện được ghi vào `xh_poc.fixture_events`. Ví và ledger giữ nguyên.
+
+Để chạy kiểm thử tích hợp riêng, tạo database PostgreSQL 18 rỗng tên
+`xh_b07_test` trên `127.0.0.1`, đặt `DATABASE_URL` của phiên terminal trỏ vào
+database này rồi chạy `npm.cmd run test:b07:local`. Script nạp `database/schema.sql`,
+tự tạo tài khoản giả, thử quyền, retry đồng thời và đối soát toàn bộ ví/ledger.
+Script dùng một DB mới cho mỗi lần test và chỉ là bằng chứng chức năng API.
+Minh vẫn chạy kịch bản tải và thu E-B07 trên môi trường PoC được chỉ định.
+
 ## Local handoff to Minh for B-03 and B-04
 
 ### Start the backend and check the fixture
