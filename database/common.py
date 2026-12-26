@@ -57,7 +57,7 @@ def connect(*, blank=False, shared=False, docker=False):
             check((info.host.startswith("/") or
                    (info.host in ("localhost", "127.0.0.1", "::1")
                     and info.hostaddr in ("127.0.0.1", "::1")))
-                  and info.dbname in ("xh_poc_local", "xh_poc_test"),
+                  and info.dbname in ("xh_poc_local", "xh_poc_test", "xh_b05_test"),
                   "Chỉ dùng database PoC local riêng.")
         marker = conn.execute(
             "SELECT obj_description(oid,'pg_namespace') FROM pg_namespace WHERE nspname='xh_poc'"

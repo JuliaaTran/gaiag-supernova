@@ -110,6 +110,29 @@ localhost HTTP server, a temporary signing key and Minh's reconciliation queries
 It compares snapshots for each denied request and keeps passwords and JWTs out
 of the output.
 
+## B-05 — rollback, timeout retry, and scheduled credit
+
+To run E-B05 locally, create a **fresh** PostgreSQL 18 database named
+`xh_b05_test` on `127.0.0.1`. Follow the native database setup in
+[database/README.md](database/README.md) with `PGDATABASE=xh_b05_test` and run
+`manage.py init`. Use the fixture credentials generated in `database/private/`.
+Point `DATABASE_URL` at that database in the local `.env` or shell and run
+`npm run test:b05:local` from the repository root.
+
+The test injects a database error immediately before ownership is written,
+compares wallet/ledger/ownership and idempotency state, then removes the trigger.
+It holds the response of a committed spend until the client times out and
+retries with the same key. Finally, it stops the backend before `job-01` is due,
+restarts it after the deadline, and compares the job and wallet after repeated
+processing attempts. Use a freshly seeded database for each run.
+
+To enable the worker in a PoC backend, set `POC_JOB_WORKER_ENABLED=true` and set
+`POC_JOB_ACTOR_ID` to the UUID of the teacher account authorized for the job's
+class. The worker scans due jobs at startup and periodically while running.
+Job completion and wallet credit share one transaction. A prior manual award
+for the same assignment satisfies the job. The worker leaves unrelated jobs
+pending for an actor with the corresponding class permission.
+
 ## Local handoff to Minh for B-03 and B-04
 
 ### Start the backend and check the fixture

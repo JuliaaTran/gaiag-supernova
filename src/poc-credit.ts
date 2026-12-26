@@ -3,7 +3,9 @@ import { createWalletWrite, walletError, withWalletIdempotency, type WalletResul
 
 type CreditData = { ledger_id: string; wallet_id: string; balance: number; delta: number };
 
-async function creditWallet(client: PoolClient, request: WalletWriteRequest): Promise<WalletResult<CreditData>> {
+export async function creditWallet(
+  client: PoolClient, request: WalletWriteRequest, businessKey: string | null = null,
+): Promise<WalletResult<CreditData>> {
   const { actorId, ids: [taskId, recipientId], key } = request;
   const task = (await client.query<{ class_id: string; reward_points: number }>(`
     SELECT class_id, reward_points
@@ -36,8 +38,8 @@ async function creditWallet(client: PoolClient, request: WalletWriteRequest): Pr
     const award = (await client.query<CreditData>(`
       WITH awarded AS (
         INSERT INTO xh_poc.ledger
-          (class_id, wallet_id, actor_id, operation, request_key, delta, task_instance_id, recipient_id)
-        VALUES ($1, $2, $3, 'credit', $4, $5, $6, $7)
+          (class_id, wallet_id, actor_id, operation, request_key, delta, task_instance_id, recipient_id, business_key)
+        VALUES ($1, $2, $3, 'credit', $4, $5, $6, $7, $8)
         ON CONFLICT (task_instance_id, recipient_id) DO NOTHING
         RETURNING id, wallet_id, delta
       )
@@ -45,7 +47,7 @@ async function creditWallet(client: PoolClient, request: WalletWriteRequest): Pr
       SET balance = wallet.balance + awarded.delta
       FROM awarded WHERE wallet.id = awarded.wallet_id
       RETURNING awarded.id AS ledger_id, wallet.id AS wallet_id, wallet.balance, awarded.delta
-    `, [task.class_id, wallet.id, actorId, key, task.reward_points, taskId, recipientId])).rows[0];
+    `, [task.class_id, wallet.id, actorId, key, task.reward_points, taskId, recipientId, businessKey])).rows[0];
 
     return award
       ? { status: 200, body: { data: award } }

@@ -8,6 +8,7 @@
     "build": "tsc",
     "test": "npm run build && node --test test/b02-jwt.test.mjs",
     "test:b02:local": "npm run build && node --env-file=.env test/b02-local.mjs",
+    "test:b05:local": "npm run build && node --env-file-if-exists=.env test/b05-local.mjs",
     "start": "node dist/server-vm.js"
   },
   "dependencies": {
