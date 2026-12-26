@@ -133,6 +133,41 @@ Job completion and wallet credit share one transaction. A prior manual award
 for the same assignment satisfies the job. The worker leaves unrelated jobs
 pending for an actor with the corresponding class permission.
 
+## B-06 — private media uploads
+
+Configure `R2_ACCOUNT_ID`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID` and
+`R2_SECRET_ACCESS_KEY` in the local `.env` or runtime secret store. Use a private
+PoC bucket with public access disabled and an Object Read & Write token scoped
+to that bucket. Set `POC_FE_ORIGINS` to the comma-separated frontend origins
+and configure matching R2 bucket CORS rules for `PUT`, `GET` and the
+`Content-Type` header. Keep these settings and signed URLs out of logs.
+
+1. Authenticate with `/poc/auth` and call `POST /poc/uploads/presign` with
+   `class_id`, optional `group_id`, `content_type: "image/png"` and `size_bytes`
+   from 1 to 5,000,000. Use the returned URL within 300 seconds.
+2. PUT the PNG as the request body with the returned `required_headers`. The
+   signed length must match the byte length. A browser sets `Content-Length`
+   from the file body. Send the API Bearer token only to the PoC API.
+3. Call `POST /poc/uploads/{media_id}/finalize` without a body. Retry with the
+   same media ID if the response is lost. Once `READY`, request a fresh read URL
+   with `GET /poc/uploads/{media_id}/read-url`.
+
+Set `POC_MEDIA_CLEANUP_ENABLED=true` to sweep expired pending uploads and copies
+left by interrupted finalization. The worker rechecks pending keys after expiry
+even when finalize attempted to delete them. An R2 lifecycle rule on the
+`poc/b06/pending/` prefix can clean up late PUTs as a backstop.
+
+For the local test, seed a fresh PostgreSQL 18 database `xh_b06_test` on
+`127.0.0.1`, using the [native database guide](database/README.md) with that DB
+name. Point `DATABASE_URL` at it and run `npm run test:b06:local`. This checks
+API behavior with PostgreSQL, a storage double and offline SDK signing.
+
+For live E-B06, use the private PoC bucket to complete the flow with a PNG of
+100 KiB. Verify the final object is readable with its signed GET, then call the
+same S3 object URL without query parameters and check `403`. Test expired and
+tampered signed URLs, the approved browser origin, and cleanup of an abandoned
+upload. Record statuses and timestamps, leaving URL signatures out of evidence.
+
 ## Local handoff to Minh for B-03 and B-04
 
 ### Start the backend and check the fixture
