@@ -1,5 +1,6 @@
 import { serve } from '@hono/node-server';
 import { Pool } from 'pg';
+import { startPoolMetrics } from './poc-pool-metrics.js';
 import { createApp } from './app.js';
 import { isPocUuid } from './poc-ids.js';
 import { startMediaCleanup } from './poc-media-cleanup.js';
@@ -14,6 +15,8 @@ const pool = connectionString
       query_timeout: 2_000,
     })
   : undefined;
+
+if (pool && process.env.POC_POOL_METRICS === 'true') startPoolMetrics(pool);
 
 // An idle connection can fail during a DB outage. Keep the HTTP server running.
 pool?.on('error', () => {
