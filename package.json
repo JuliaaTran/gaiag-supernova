@@ -10,6 +10,7 @@
     "test:b02:local": "npm run build && node --env-file=.env test/b02-local.mjs",
     "test:b05:local": "npm run build && node --env-file-if-exists=.env test/b05-local.mjs",
     "test:b06:local": "npm run build && node --env-file-if-exists=.env test/b06-local.mjs",
+    "test:b07:local": "npm run build && node test/b07-fixture-local.mjs",
     "start": "node dist/server-vm.js"
   },
   "dependencies": {

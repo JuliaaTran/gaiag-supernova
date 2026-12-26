@@ -28,7 +28,10 @@ const app = createApp(async () => {
   }
 
   await pool.query('SELECT 1');
-}, process.env.JWT_SECRET, pool, mediaStore, allowedOrigins);
+}, process.env.JWT_SECRET, pool, mediaStore, allowedOrigins, {
+  runId: process.env.POC_FIXTURE_RUN_ID,
+  classId: process.env.POC_FIXTURE_CLASS_ID,
+});
 
 const port = Number(process.env.PORT) || 3000;
 const workerEnabled = process.env.POC_JOB_WORKER_ENABLED === 'true';
